@@ -62,7 +62,8 @@ echo " NGINX PROXY MANAGER INSTALLED! "
 echo "============================================="
 echo "Access it via:"
 echo
-echo " http://<YOUR-CONTAINER-IP>:81"
+IP=$(ip -4 -o addr show | grep -v '127.0.0.1' | awk '{print $4}' | cut -d/ -f1 | head -n 1)
+echo "➡️  Access NPM Admin:  http://${IP}:81"
 echo
 echo -e "\e[1;37;42m Script by Talha Ali (Zonat Solutions) \e[0m "
 echo -e "\e[1;30;47m Support My Efforts by Subscribing my YouTube \e[0m"
